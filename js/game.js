@@ -1,11 +1,11 @@
 // 遊びの中身。絵や音は h（呼びだし口）を通すので、ここだけ node で早回しできる
-import {CFG} from './cfg.js?v=2026-12-25a';
-import {FOODS,SPOT,BED,HIDE,SEAT,BOXH} from './room.js?v=2026-12-25a';
+import {CFG} from './cfg.js?v=2026-12-25b';
+import {FOODS,SPOT,BED,HIDE,SEAT,BOXH} from './room.js?v=2026-12-25b';
 const cl=(x,a=0,b=1)=>x<a?a:x>b?b:x,R=(a,b)=>a+Math.random()*(b-a),PI=Math.PI,wrap=a=>{while(a>PI)a-=2*PI;while(a<-PI)a+=2*PI;return a},pick=a=>a[Math.random()*a.length|0];
-export const TRICKS=[['tilt','くびかしげ'],['ote','おて'],['uru','うるうる'],['onaka','おなか']];
+export const TRICKS=[['tilt','とぼける'],['ote','おて'],['uru','へんがお'],['onaka','ぽんぽこ']];
 // 気分：顔、ポーズ、せりふ、いちばん効く甘え方
 export const MOODS=[
- {id:'puh',face:'puh',pose:'crouch',best:'tilt',say:['ぷっ… なあに？ その かお','くちの まわり… ふふっ','…え？ なんて？']},
+ {id:'puh',face:'puh',pose:'crouch',best:'tilt',say:['ぷっ… なあに？ その かお','くちの まわり… ふふっ','…だれが たべたのかなぁ？']},
  {id:'want',face:'want',pose:'hand',best:'ote',say:['…ほら。て、だして','ごめんなさいの おてては？','はい、ここに て。']},
  {id:'sigh',face:'sigh',pose:'crouch',best:'uru',say:['はぁ… ばんごはん だったのに','かなしいなあ…','しんじてたのに…']},
  {id:'jii',face:'jii',pose:'crouch',best:'onaka',say:['じーーーっ','こうさん しなさーい','かくしてるもの ない？']}];
@@ -90,24 +90,28 @@ export class Game{
   foodId(){let b=0,d=9e9;FOODS.forEach((f,i)=>{const q=Math.hypot(f.a[0]-this.D.x,f.a[1]-this.D.z);if(q<d){d=q;b=i}});return b}
   caughtFace(t){const A=this.h.act;A.look=null;A.v=0;A.run=0;A.air=0;A.tilt=0;A.sniff=0;A.stiff=1;A.happy=.1;A.lookMax=40;A.nod=0;
     // ギクッ → 目だけ そーっと よそ見
-    A.f={open:1,pupil:.05,sad:t>.75?.9:.1,ef:t>.25?Math.min(52,(t-.25)*160):0,brow:1.2,jaw:this.had?9:0,noBlink:1};A.gazeX=t<.8?0:t<1.35?.62:t<1.75?-.62:.62;A.gazeY=t<.8?.1:.0;A.shake=t>.3?1:0;A.tilt=t>.8?-6:0}
+    A.f={open:1,pupil:.05,sad:.1,chL:t>.5?1.3:0,chR:t>.5?1.3:0,browD:t>.8?(Math.sin(t*14)>0?.8:-.8):0,ef:t>.25?Math.min(52,(t-.25)*160):0,brow:1.2,jaw:this.had?9:0,noBlink:1};A.gazeX=t<.8?0:t<1.35?.62:t<1.75?-.62:.62;A.gazeY=t<.8?.1:.0;A.shake=t>.3?1:0;A.tilt=t>.8?-6:0}
   caught_(){}
   beginBeg(){const D=this.D,O=this.O;if(D.on){const c=D.on==='chair'?[-1.6,3.4]:[SPOT[0],-1.6];const p=this.collide([...c],1);D.x=p[0];D.z=p[1];D.y=0;D.on=null}D.y=0;this.dir=this.open(D.x,D.z);const a=this.dir;D.yaw=a;O.x=D.x+Math.sin(a)*5.0;O.z=D.z+Math.cos(a)*5.0;O.yaw=a+PI;O.hy=0;O.st='beg';O.v=0;this.meter=this.funny?.34:.16;this.begT=CFG.begTime;this.mi=-1;this.mood=null;this.moodT=0;this.moods=[...MOODS].sort(()=>Math.random()-.5);this.trick=null;this.trT=0;this.nextMood();this.go('beg')}
   nextMood(){this.mi++;this.mood=this.moods[this.mi%4];this.moodT=0;this.say(pick(this.mood.say),3.4)}
   beg(dt){const A=this.h.act,D=this.D,I=this.inp,q=I.choice;this.begT-=dt;this.moodT+=dt;this.trT+=dt;for(const k in this.fresh)if(k!==q)this.fresh[k]=Math.min(1,this.fresh[k]+dt*CFG.begBack);
     A.v=0;A.run=0;A.air=0;A.shake=0;A.sniff=0;A.stiff=0;A.gazeX=A.gazeY=undefined;A.nod=0;A.rate=9;A.look=this.h.eye();A.lookMax=40;A.headShare=.9;A.tilt=0;
-    if(q!==this.trick){this.trick=q;this.trT=0;if(q)this.h.sfx({tilt:'kyu',ote:'wafu',uru:'kuun',onaka:'koron'}[q])}
+    if(q!==this.trick){this.trick=q;this.trT=0;if(q)this.h.sfx({tilt:'fue',ote:'wafu',uru:'buu',onaka:'koron'}[q])}
     const t=this.trT;let gain=-2.2;
     if(q){const good=q===this.mood.best,fr=this.fresh[q];this.fresh[q]=Math.max(.12,fr-dt/CFG.begTire*(good?.55:1));gain=(good?CFG.begGood:CFG.begBad)*(.25+.75*fr)*cl(t/.35);this.good=good&&fr>.3;this.fxT=(this.fxT||0)+dt;if(this.fxT>(good?.22:.8)&&t>.4){this.fxT=0;this.h.heart(good)}}else this.good=false;
-    if(!q){A.pose='sit';A.f={open:.95,pupil:.35,ef:30,sad:.5};A.gazeX=Math.sin(this.sT*.9)>.0?.5:-.5;A.gazeY=-.1;A.happy=.15}
-    if(q==='tilt'){A.pose='sit';const s=Math.sin(t*2.6)>=0?1:-1;this.ts=(this.ts??0)+(s-(this.ts??0))*Math.min(1,dt*9);A.tilt=27*this.ts;A.f={open:1,pupil:.85,brow:.9,shine:.5,eL:s>0?14:-6,eR:s>0?-6:14};A.happy=.35}
-    if(q==='ote'){A.pose='paw';A.nod=Math.sin(t*6)*2;A.f={open:.95,pupil:.7,tongue:.45,jaw:9,brow:.3,happy:Math.sin(t*2.2)>.3?1:0};if(A.f.happy)A.f.open=0;A.happy=.7}
-    if(q==='uru'){A.pose='sit';A.nod=6;A.f={open:1,pupil:1,sad:1.25,shine:1,ef:56,brow:.4,noBlink:1};A.shake=.35;A.happy=.12;if(t>1.6&&t%2.2<dt)this.h.sfx('kuun')}
-    if(q==='onaka'){A.pose='belly';A.rate=6;A.look=null;A.tilt=Math.sin(t*3)*7;A.f={open:.8,pupil:.7,tongue:.7,jaw:12,happy:t>.8?1:0};if(t>.8)A.f.open=0;A.happy=.8}
+    if(!q){A.pose='sit';const w=Math.sin(this.sT*.9);A.f={open:.9,pupil:.35,ef:14,brow:.5,browD:Math.sin(this.sT*5)>0?.7:-.7,chL:1.1,chR:1.1};A.gazeX=w>0?.6:-.6;A.gazeY=-.05;A.happy=.15}
+    // とぼける：上を見て ふけない口ぶえ、まゆが ぴょこぴょこ
+    if(q==='tilt'){A.pose='sit';A.look=null;const s=Math.sin(t*1.7)>=0?1:-1,b=Math.sin(t*9);this.ts=(this.ts??0)+(s-(this.ts??0))*Math.min(1,dt*7);A.tilt=13*this.ts;A.nod=-24;A.gazeX=.55*s;A.gazeY=.42;A.f={open:.95,pupil:.3,brow:.9,browD:b,chL:.7+.5*b,chR:.7+.5*b,jaw:5+3*b,eL:b*7,eR:-b*7};A.happy=.35}
+    // おて：てへっと かた目をつぶって 舌をぺろ
+    if(q==='ote'){A.pose='paw';A.nod=Math.sin(t*9)*3;const w=Math.sin(t*2.2)>-.2;A.tilt=w?-10:4;A.f={open:.95,pupil:.5,tongue:1,jaw:13,brow:.5,browD:w?-.8:0,wink:w?1:0};A.happy=.8}
+    // へんがお：より目、ぷくぷくの ほっぺ、べろ、まゆ段ちがい
+    if(q==='uru'){A.pose='sit';const s=Math.sin(t*5);A.tilt=s*9;A.nod=2;A.look=this.h.eye();A.gazeX=0;A.gazeY=-.12;A.f={open:1,pupil:.12,cross:1,tongue:1,jaw:15,chL:1.5+.3*s,chR:1.5-.3*s,brow:.8,browD:Math.sin(t*2.5)>0?1:-1,eL:s*22,eR:s*22,noBlink:1};A.happy=.5}
+    // ぽんぽこ：ひっくりかえって おなかを ゆらす
+    if(q==='onaka'){A.pose='belly';A.rate=6;A.look=null;const s=Math.sin(t*5.5);A.tilt=s*8;A.f={open:.8,pupil:.6,tongue:.9,jaw:14,happy:t>.8?1:0};if(t>.8){A.f.open=0;if((t*1.75|0)!==((t-dt)*1.75|0)){A.jv+=2.3;this.h.sfx('pon')}}A.happy=.8}
     this.meter=cl(this.meter+gain/100*dt);if(this.moodT>4.6||(this.moodT>2.6&&this.fresh[this.mood.best]<.25))this.nextMood();
-    if(this.meter>=1){this.stat.ok++;this.go('pet');this.inp.choice=null;this.say(pick(['もう〜 しょうがないなぁ','もう〜 かわいいんだから','…ずるい。ゆるす！']),3);this.h.sfx('yurusu')}else if(this.begT<0){this.go('wipe');this.inp.choice=null;this.say('はい、おくち ふきふき',2.4);this.h.sfx('wipe')}}
+    if(this.meter>=1){this.stat.ok++;this.go('pet');this.inp.choice=null;this.say(pick(['もう〜 しょうがないなぁ','ぷっ… あはは！ まけた〜','その かお！ ゆるす！']),3);this.h.sfx('yurusu')}else if(this.begT<0){this.go('wipe');this.inp.choice=null;this.say('はい、おくち ふきふき',2.4);this.h.sfx('wipe')}}
   pet(dt){const A=this.h.act,t=this.sT;A.pose='sit';A.rate=8;A.look=null;A.gazeX=A.gazeY=undefined;A.tilt=Math.sin(t*4.2)*6;A.nod=-8+Math.sin(t*8.4)*3;A.shake=0;A.f={open:0,happy:1,jaw:13,tongue:.6,ef:30+14*Math.sin(t*8.4)};A.happy=1.15;this.mess=Math.max(0,this.mess-dt*.6);if(t>.3&&(t*5|0)!==((t-dt)*5|0))this.h.heart(true);if(t>3.5)this.release()}
-  wipe(dt){const A=this.h.act,t=this.sT;A.pose='sit';A.rate=9;A.look=null;A.gazeX=0;A.tilt=Math.sin(t*9)*13;A.nod=Math.sin(t*18)*3-4;A.f={open:.05,sad:1,ef:52,brow:-.5,chL:.5+.5*Math.sin(t*9),chR:.5-.5*Math.sin(t*9)};A.happy=.05;this.mess=Math.max(0,this.mess-dt*.55);if(t>2.3&&!this.fd){this.fd=1;this.h.fade()}if(t>2.75){this.fd=0;const D=this.D;D.x=BED[0];D.z=BED[1];D.y=.35;D.yaw=.7;this.sleepy=1.2;this.release();this.h.tip('ねどこに もどされちゃった。もういちど いこう')}}
+  wipe(dt){const A=this.h.act,t=this.sT;A.pose='sit';A.rate=9;A.look=null;A.gazeX=0;A.tilt=Math.sin(t*9)*13;A.nod=Math.sin(t*18)*3-4;A.f={open:.35,ef:46,brow:-.6,angry:.5,chL:.5+.5*Math.sin(t*9),chR:.5-.5*Math.sin(t*9)};A.happy=.05;this.mess=Math.max(0,this.mess-dt*.55);if(t>2.3&&!this.fd){this.fd=1;this.h.fade()}if(t>2.75){this.fd=0;const D=this.D;D.x=BED[0];D.z=BED[1];D.y=.35;D.yaw=.7;this.sleepy=1.2;this.release();this.h.tip('ねどこに もどされちゃった。もういちど いこう')}}
   release(){const O=this.O;this.mess=0;this.happy=.2;this.grace=3.2;this.idle=0;this.hideLock=true;O.alert=0;O.looks=0;O.st='walk';O.seen=0;O.path=[[O.x,O.z]];const w=WORK[O.job];const z=-2.3;O.path=[[cl(O.x,-9,10),z],[w.p[0],z],w.p];this.go('play')}
   end(dt){const A=this.h.act,t=this.sT;A.pose='belly';A.rate=4;A.v=0;A.run=0;A.look=null;A.gazeX=0;A.gazeY=0;A.shake=0;A.tilt=Math.sin(t*1.4)*4;A.f={open:0,happy:1,jaw:8,tongue:.5};A.happy=.55;this.O.fan=0;if(this.O.st==='sign'||this.O.st==='turn'||this.O.st==='look')this.O.st='back';this.owner(0)}
 }

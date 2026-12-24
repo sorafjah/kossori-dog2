@@ -1,12 +1,12 @@
 import * as T from 'three';
-import {CFG,VERSION} from './cfg.js?v=2026-12-25a';
-import {loadDog,Dog} from './dog.js?v=2026-12-25a';
-import {loadOwner,Owner,OP} from './owner.js?v=2026-12-25a';
-import {DogAct} from './dogact.js?v=2026-12-25a';
-import {Room,FOODS} from './room.js?v=2026-12-25a';
-import {Game,TRICKS} from './game.js?v=2026-12-25a';
-import {Fx} from './fx.js?v=2026-12-25a';
-import * as au from './audio.js?v=2026-12-25a';
+import {CFG,VERSION} from './cfg.js?v=2026-12-25b';
+import {loadDog,Dog} from './dog.js?v=2026-12-25b';
+import {loadOwner,Owner,OP} from './owner.js?v=2026-12-25b';
+import {DogAct} from './dogact.js?v=2026-12-25b';
+import {Room,FOODS} from './room.js?v=2026-12-25b';
+import {Game,TRICKS} from './game.js?v=2026-12-25b';
+import {Fx} from './fx.js?v=2026-12-25b';
+import * as au from './audio.js?v=2026-12-25b';
 const $=s=>document.querySelector(s),Q=new URLSearchParams(location.search),cl=(x,a=0,b=1)=>x<a?a:x>b?b:x,V=(x,y,z)=>new T.Vector3(x,y,z);
 let paused=true,started=false,frames=0,manual=false,quality=Q.has('q')?+Q.get('q'):2,W=1,H=1,dog,act,own,room,fx,game,humWant=1;
 const canvas=$('#c'),scene=new T.Scene(),cam=new T.PerspectiveCamera(30,1,.3,90);scene.background=new T.Color('#cdbb9c');
@@ -36,7 +36,7 @@ const h={room:null,act:null,sfx:k=>au.sfx(k),say,tip,ring:(x,z,n)=>fx.ring(x,z,n
   fade:()=>{$('#fade').classList.add('on');setTimeout(()=>$('#fade').classList.remove('on'),700)},food:id=>{mouthF.forEach((m,i)=>m.visible=i===id)},stage};
 let mouthF=[],stageT=0;
 function stage(s){stageT=0;if(s==='pet'||s==='wipe')view.side=undefined;view.cut=1;document.body.dataset.st=s;if(s==='caught'){big('バレた！');bT=0;bub.classList.remove('on')}if(s==='beg'||s==='play')mouthF.forEach(m=>m.visible=false);if(s!=='beg')game.inp.choice=null;if(s==='play')humWant=1;if(s==='end')setTimeout(()=>{if(game.st==='end')result()},2600)}
-function result(){const s=game.stat;$('#rs').innerHTML=`<li><b>${s.close}</b>ギリギリ セーフ</li><li><b>${s.caught}</b>バレた</li><li><b>${s.ok}</b>あまえて ごまかした</li>`;$('#rc').textContent=s.caught===0?'まったく バレずに かんしょく！ しのびの しば':s.ok>=2?'かわいさで のりきる あまえじょうず':'おなか いっぱい。しあわせ〜';$('#end').hidden=false;au.sfx('finish')}
+function result(){const s=game.stat;$('#rs').innerHTML=`<li><b>${s.close}</b>ギリギリ セーフ</li><li><b>${s.caught}</b>バレた</li><li><b>${s.ok}</b>あまえて ごまかした</li>`;$('#rc').textContent=s.caught===0?'まったく バレずに かんしょく！ しのびの しば':s.ok>=2?'かわいさで のりきる おとぼけじょうず':'おなか いっぱい。しあわせ〜';$('#end').hidden=false;au.sfx('finish')}
 
 // ---- 画面の大きさ
 function resize(){W=innerWidth;H=innerHeight;cam.aspect=W/H;cam.updateProjectionMatrix();oC.right=W;oC.top=H;oC.updateProjectionMatrix();setQ()}
@@ -48,7 +48,7 @@ const view={p:V(0,9,24),t:V(0,3,0),f:30,cut:1};
 function camera(dt){const D=game.D,O=game.O,st=game.st,P=V(0,0,0),L=V(0,0,0);let f=30,k=2.6;const wide=cl((cam.aspect-1)/1.1),t=game.sT,hd=act.head(0,-.02,.25),fw=a=>[Math.sin(a),Math.cos(a)];
   if(st==='play'){const eat=game.eat!==null,close=eat||D.on;const ox=cl(O.x-D.x,-13,13),oz=O.z-D.z;const far=Math.hypot(ox,oz);let d=close?cl(21+far*.42,24,28):cl(26+Math.abs(ox)*.2,27,29);d*=1+(1-wide)*.5;L.set(cl(D.x+ox*.36,-7.6,7.6),5.5+D.y*.08-Math.max(0,D.z-2)*.16,cl(D.z*.5+oz*.12-1.2,-3.6,2)+Math.max(0,D.z-2)*.75);const bh=!D.on&&D.z<.8&&D.x>2.6?1:0;view.up=(view.up||0)+(bh-(view.up||0))*(1-Math.exp(-dt*2.5));P.set(L.x*.88,L.y+d*(.26+.40*view.up),L.z+d*(.96-.10*view.up));k=close?3.2:2.6}
   else if(st==='caught'){const[x,z]=fw(game.dir),d=(t<.14?7-22*t:4.5+Math.max(0,t-1.15)*.18)*(1+(1-wide)*.25),y=hd[1]-.2;f=34;L.set(D.x+x*.9,y,D.z+z*.9);P.set(L.x+x*d+z*.75,y+.5,L.z+z*d-x*.75);k=30;const s=t>1.15&&t<2.3?Math.max(0,.09-((t-1.15)%.27)*.5):0;L.y+=s;P.y+=s}
-  else if(st==='beg'){const[x,z]=fw(game.dir);f=wide>.5?37:58;const by=game.trick==='onaka';const o=-wide*.12;L.set(D.x+x*(by?1.7:.8)+z*o,by?1.0:2.42,D.z+z*(by?1.7:.8)-x*o);P.set(D.x+x*4.7-z*.25,by?6.2:5.0,D.z+z*4.7+x*.25);k=4.2}
+  else if(st==='beg'){const[x,z]=fw(game.dir);f=wide>.5?37:58;const by=game.trick==='onaka';const o=-wide*.12;L.set(D.x+x*(by?.75:.8)+z*o,by?1.0:2.42,D.z+z*(by?.75:.8)-x*o);P.set(D.x+x*(by?3.9:4.7)-z*.25,by?7.4:5.0,D.z+z*(by?3.9:4.7)+x*.25);k=4.2}
   else if(st==='pet'||st==='wipe'){if(view.side===undefined){let b=-9;for(const s of[1,-1]){const[x,z]=fw(game.dir+1.3*s);let c=z*2;for(let q=2;q<11;q++){const X=D.x+Math.sin(game.dir)*2+x*q,Z=D.z+Math.cos(game.dir)*2+z*q;if(Z<8&&Math.abs(X)<13&&game.solid(X,Z,1.2))c-=1}if(c>b){b=c;view.side=s}}}const a=game.dir+1.3*view.side,[x,z]=fw(a),[u,v]=fw(game.dir);const c=[D.x+u*2.0,D.z+v*2.0];const d=15*(1+(1-wide)*.5);f=30;L.set(c[0],4.3,c[1]);P.set(c[0]+x*d,5.6,c[1]+z*d);k=2}
   else if(st==='end'){f=30;const a=.15+Math.sin(t*.12)*.3,d=8.6*(1+(1-wide)*.4);L.set(D.x+(wide>.5?1.6:0),1.2,D.z);P.set(L.x+Math.sin(a)*d,7.4,L.z+Math.cos(a)*d);k=1.5}
   if(!started){f=30;L.set(D.x+4.6*wide+.4,2.6,D.z-1.2);P.set(L.x+2.6,6.6,L.z+13.5+(1-wide)*5)}
@@ -87,6 +87,7 @@ function hud(dt){bT-=dt;if(bT<0)bub.classList.remove('on');tpT-=dt;if(tpT<0)$('#
 const safe={l:0,t:0};
 function render(){const st=game.st;own.mesh.visible=true;
   if(st==='beg'){const h=own.B.head.getWorldPosition(V()),f=V(Math.sin(game.O.yaw),0,Math.cos(game.O.yaw));icam.position.copy(h).addScaledVector(f,7.2).add(V(0,-1.1,0));icam.lookAt(h.x,h.y+1.0,h.z);renderer.setRenderTarget(RT);renderer.render(scene,icam);renderer.setRenderTarget(null);own.B.head.scale.setScalar(.001);own.root.updateMatrixWorld(true)}
+  if(st==='beg'&&game.trick==='onaka')own.mesh.visible=false; // のぞきこむ時、自分の体で かくれないように
   renderer.render(scene,cam);if(st==='beg'){own.B.head.scale.setScalar(1);const s=inset();pip.scale.set(s,s,1);pip.position.set(14+safe.l+s/2,H-(14+safe.t+s/2),0);renderer.autoClear=false;renderer.render(oS,oC);renderer.autoClear=true}frames++}
 
 // ---- 操作
@@ -98,7 +99,7 @@ function mv(e){if(e.pointerId!==stick.id)return;let x=(e.clientX-stick.x0)/SR,y=
 zone.addEventListener('pointermove',mv);const up=e=>{if(e.pointerId!==stick.id)return;stick.id=null;stick.x=stick.y=0;sE.classList.remove('on','run');sE.firstElementChild.style.transform='';sE.style.left=sE.style.top=''};for(const n of['pointerup','pointercancel','lostpointercapture'])zone.addEventListener(n,up);
 const hold=(el,on,off)=>{let id=null;el.addEventListener('pointerdown',e=>{e.preventDefault();if(paused)return;id=e.pointerId;try{el.setPointerCapture(id)}catch{}on()});for(const n of['pointerup','pointercancel','lostpointercapture'])el.addEventListener(n,e=>{if(e.pointerId===id){id=null;off()}});el.addEventListener('contextmenu',e=>e.preventDefault())};
 hold($('#act'),()=>btnOn=true,()=>btnOn=false);
-const TI={tilt:'<g transform="rotate(18 24 24)"><path d="M10 8l8 6h12l8-6 1 16c0 10-7 16-15 16S9 34 9 24z" fill="#cf8a4a"/><ellipse cx="24" cy="31" rx="9" ry="7" fill="#fff8ec"/><circle cx="17" cy="22" r="2.800" fill="#33231b"/><circle cx="31" cy="22" r="2.800" fill="#33231b"/><ellipse cx="24" cy="28" rx="3.200" ry="2.200" fill="#33231b"/></g>',ote:'<path d="M12 42c-3-10 0-17 6-19V13a4 4 0 0 1 8 0 4 4 0 0 1 8 1 4 4 0 0 1 6 4c0 10-3 16-10 24z" fill="#fff8ec" stroke="#cf8a4a" stroke-width="3" stroke-linejoin="round"/><path d="M26 13v7M34 15v6" stroke="#cf8a4a" stroke-width="2.500" stroke-linecap="round"/>',uru:'<circle cx="15" cy="24" r="10" fill="#33231b"/><circle cx="34" cy="24" r="10" fill="#33231b"/><g fill="#fff"><circle cx="12" cy="20" r="3.800"/><circle cx="31" cy="20" r="3.800"/><circle cx="18" cy="28" r="2.200"/><circle cx="37" cy="28" r="2.200"/></g><path d="M7 11l9-4M41 11l-9-4" stroke="#cf8a4a" stroke-width="3.500" stroke-linecap="round"/>',onaka:'<ellipse cx="24" cy="29" rx="18" ry="11" fill="#cf8a4a"/><ellipse cx="24" cy="26" rx="13" ry="8" fill="#fff8ec"/><path d="M13 21l-3-9M20 18l-1-9M29 18l1-9M36 21l3-9" stroke="#fff8ec" stroke-width="5" stroke-linecap="round"/><path d="M13 21l-3-9M20 18l-1-9M29 18l1-9M36 21l3-9" stroke="#cf8a4a" stroke-width="1.200" stroke-linecap="round"/>'};
+const TI={tilt:'<path d="M37 8v9M37 8l6 2v8" stroke="#c05f44" stroke-width="2.500" fill="none" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="35" cy="18" rx="3" ry="2.200" fill="#c05f44"/><ellipse cx="41" cy="19" rx="3" ry="2.200" fill="#c05f44"/><g transform="translate(-3 5) rotate(-12 24 24)"><path d="M10 8l8 6h12l8-6 1 16c0 10-7 16-15 16S9 34 9 24z" fill="#cf8a4a"/><ellipse cx="24" cy="31" rx="9" ry="7" fill="#fff8ec"/><path d="M12 17l8-3M36 17l-8-3" stroke="#4a2814" stroke-width="4" stroke-linecap="round"/><circle cx="18" cy="22" r="2.300" fill="#33231b"/><circle cx="32" cy="22" r="2.300" fill="#33231b"/><ellipse cx="24" cy="28" rx="3.200" ry="2.200" fill="#33231b"/></g>',ote:'<path d="M12 42c-3-10 0-17 6-19V13a4 4 0 0 1 8 0 4 4 0 0 1 8 1 4 4 0 0 1 6 4c0 10-3 16-10 24z" fill="#fff8ec" stroke="#cf8a4a" stroke-width="3" stroke-linejoin="round"/><path d="M26 13v7M34 15v6" stroke="#cf8a4a" stroke-width="2.500" stroke-linecap="round"/>',uru:'<circle cx="24" cy="25" r="17" fill="#cf8a4a"/><ellipse cx="24" cy="33" rx="13" ry="8" fill="#fff8ec"/><path d="M9 13l10 1M29 9l10 4" stroke="#4a2814" stroke-width="5" stroke-linecap="round"/><circle cx="17" cy="22" r="5" fill="#fff"/><circle cx="31" cy="22" r="5" fill="#fff"/><circle cx="19.500" cy="23" r="2.500" fill="#33231b"/><circle cx="28.500" cy="23" r="2.500" fill="#33231b"/><ellipse cx="24" cy="29" rx="3.200" ry="2.200" fill="#33231b"/><path d="M21 34h7v7a3.500 3.500 0 0 1-7 0z" fill="#e8747c"/>',onaka:'<ellipse cx="24" cy="29" rx="18" ry="11" fill="#cf8a4a"/><ellipse cx="24" cy="26" rx="13" ry="8" fill="#fff8ec"/><path d="M13 21l-3-9M20 18l-1-9M29 18l1-9M36 21l3-9" stroke="#fff8ec" stroke-width="5" stroke-linecap="round"/><path d="M13 21l-3-9M20 18l-1-9M29 18l1-9M36 21l3-9" stroke="#cf8a4a" stroke-width="1.200" stroke-linecap="round"/>'};
 $('#ch').innerHTML=TRICKS.map(([k,n],i)=>`<button data-k="${k}"><svg viewBox="0 0 48 48">${TI[k]}</svg><span>${n}</span></button>`).join('');
 // ちょんと押しただけでも しぐさが見えるように、少しのあいだ続ける
 let chT=0;for(const b of $('#ch').children)hold(b,()=>{clearTimeout(chT);if(game.st==='beg'){game.inp.choice=b.dataset.k;b.t0=Date.now()}},()=>{clearTimeout(chT);chT=setTimeout(()=>{if(game.inp.choice===b.dataset.k)game.inp.choice=null},Math.max(0,900-(Date.now()-b.t0)))});

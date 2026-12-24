@@ -24,6 +24,10 @@ export function sfx(k){if(!ac)return;const r=()=>.92+Math.random()*.16;if(V[k]){
   case'turn':play(hit('tr',.22,[],14,1),.10,1,['bandpass',700,.8]);break;case'thud':play(hit('td',.35,[[72,1,14],[140,.5,24]],30,.5),.75,r(),['lowpass',420]);break;
   case'bareta':play(buf.br||(buf.br=mk(.9,(x,s,n)=>{const c=[311,370,440,622];for(let i=0;i<n;i++){const t=i/s;let y=0;c.forEach((f,j)=>{const w=6.283*f*t;y+=(Math.sin(w)+.4*Math.sin(2*w)+.25*Math.sin(3*w))*Math.exp(-t*(4+j))});x[i]=y*Math.min(1,t*200)+R()*.5*Math.exp(-t*60)}norm(x,.8)})),.6);break;
   case'koron':[520,440,360].forEach((f,i)=>setTimeout(()=>play(hit('kr'+f,.16,[[f,.8,24]],80,.1),.25),i*70));setTimeout(()=>sfx('wafu'),260);break;
+  // 口ぶえ（すかしっぺ）・べろべろ・おなかの たいこ
+  case'fue':play(buf.fue||(buf.fue=mk(.8,(x,s,n)=>{let p=0,l=0;for(let i=0;i<n;i++){const u=i/n,t=i/s,f=980+260*Math.sin(u*9)+(u>.6?-380*(u-.6):0);p+=f/s;l+=(R()-l)*.5;const g=u<.42?1:u<.52?0:.55,e=Math.min(1,u*20)*Math.min(1,(1-u)*6);x[i]=(Math.sin(6.283*p)*.5*g+l*(.35+.4*Math.sin(t*40)))*e}norm(x,.7)})),.24,r());break;
+  case'buu':play(buf.buu||(buf.buu=mk(.62,(x,s,n)=>{let p=0,l=0;for(let i=0;i<n;i++){const u=i/n,f=74+26*Math.sin(u*7)+R()*9;p=(p+f/s)%1;l+=(R()-l)*.3;x[i]=((p<.3?1:-.35)*(.7+.3*R())+l*.4)*Math.min(1,u*18)*Math.min(1,(1-u)*5)}norm(x,.7)})),.30,r(),['lowpass',1300]);break;
+  case'pon':play(hit('pon',.34,[[150,1,15],[236,.55,22],[410,.18,38]],70,.18),.55,r());break;
   case'heart':play(hit('ht',.5,[[1175,.5,9],[2350,.1,14]],99,0),.10,r());break;
   case'yurusu':sfx('mou');[523,659,784,1047].forEach((f,i)=>setTimeout(()=>play(hit('y'+f,.9,[[f,.6,5],[f*2,.15,8]],99,0),.22),420+i*110));break;
   case'wipe':for(let i=0;i<7;i++)setTimeout(()=>play(hit('wp',.22,[],10,1),.22,r(),['bandpass',1300,.7]),300+i*300);setTimeout(()=>sfx('kuun'),900);break;

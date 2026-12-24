@@ -1,9 +1,9 @@
 // 柴犬の見た目：毛の層、目、まぶた、鼻、ひげ、舌。形の動きは rig.js の数字だけで決まる
 import * as T from 'three';
-import {coat,COATS} from './coat.js?v=2026-12-25a';
-import {furTexture} from './fur3d.js?v=2026-12-25a';
-import {Rig,skin,clamp,qrot,qconj,qmul,sub,add,mul,norm,len} from './rig.js?v=2026-12-25a';
-import {CFG} from './cfg.js?v=2026-12-25a';
+import {coat,COATS} from './coat.js?v=2026-12-25b';
+import {furTexture} from './fur3d.js?v=2026-12-25b';
+import {Rig,skin,clamp,qrot,qconj,qmul,sub,add,mul,norm,len} from './rig.js?v=2026-12-25b';
+import {CFG} from './cfg.js?v=2026-12-25b';
 
 const SKIN=n=>/*glsl*/`
 uniform vec4 uDQ[${n*2}];
@@ -73,8 +73,8 @@ void main(){
  vec3 hq=vR-uHC;float hd=step(-.25,hq.z)*step(-.5,hq.y);
  // 鼻の下のすじ、口もと
  float ph=(1.-smoothstep(.004,.011,abs(hq.x)))*step(hq.y,-.07)*step(-.20,hq.y)*step(.60,hq.z)*hd;base*=1.-ph*.72;
- // まろまゆ（気持ちで うごく）
- {vec2 b=vec2(abs(hq.x)-.165,hq.y-.262-uBrow.x*.055);float cs=cos(uBrow.y),sn=sin(uBrow.y);b=mat2(cs,-sn,sn,cs)*b;float m=(1.-smoothstep(.72,1.15,length(b/vec2(.078,.050))+rnd*.35))*step(.05,hq.z)*hd;base=mix(base,uWhite*(.95+.1*t.g),m*uBrow.z);}
+ // ふとまゆ（気持ちで うごく）
+ {float sd=sign(hq.x);vec2 b=vec2(abs(hq.x)-.225,hq.y-.275-uBrow.x*.06-sd*uBrow.z);float an=uBrow.y-.30,cs=cos(an),sn=sin(an);b=mat2(cs,-sn,sn,cs)*b;b.y+=b.x*b.x*1.2;vec2 e=b/vec2(.142,.064);float m=(1.-smoothstep(.80,1.06,pow(pow(abs(e.x),2.6)+pow(abs(e.y),2.6),.385)+rnd*.30))*step(.05,hq.z)*hd;base=mix(base,uDark*(.22+.30*t.g),m*.96);}
  // 口のまわりの たべかす
  {vec3 b=(hq-vec3(0.,-.15,.58))/vec3(.30,.17,.30);vec4 g1=texture(uF3,vR*.62+.17),g2=texture(uF3,vR*1.15+.4);float m=smoothstep(1.1,.8,length(b))*max(smoothstep(.70-uMessN*.38,.74-uMessN*.38,g1.r),smoothstep(.72-uMessN*.34,.76-uMessN*.34,g2.r))*step(.02,uMessN);base=mix(base,uMess*(.75+.5*g2.g),m);}
  // ひげの つけ根の点
@@ -124,10 +124,10 @@ void main(){vec3 n=normalize(vL),v=normalize(vP-vL);
  // 窓のうつりこみ
  float F=.03+.6*pow(1.-max(dot(N,V),0.),4.);
  vec3 wd=normalize(vec3(-.42,.62,.66)),wx=normalize(cross(vec3(0,1,0),wd)),wy=cross(wd,wx);vec2 wq=vec2(dot(R,wx),dot(R,wy));float win=smoothstep(.27,.23,abs(wq.x))*smoothstep(.33,.28,abs(wq.y))*step(0.,dot(R,wd))*smoothstep(.012,.028,abs(wq.x));
- col+=uSunC*win*.42+uAmb*F*smoothstep(-.2,.8,R.y)*.8;
+ col+=uSunC*win*.20+uAmb*F*smoothstep(-.2,.8,R.y)*.8;
  float sp=pow(max(dot(R,normalize(vec3(.35,.55,.75))),0.),260.);col+=vec3(1.)*sp*.55;
  // うるうる
- {vec2 w1=vec2(sin(uT*7.)*.018,cos(uT*9.)*.014)*uShine;float k1=1.-smoothstep(.17,.21,length(e0-vec2(-.17,.22)-w1)),k2=1.-smoothstep(.075,.105,length(e0-vec2(.18,-.20)+w1)),k3=smoothstep(.30,.46,-e0.y+.03*sin(uT*8.+e0.x*9.))*(1.-smoothstep(.5,.62,length(e0)));col+=vec3(1.,.98,.95)*(k1*mix(.55,1.1,uShine)+k2*mix(.12,.75,uShine)+k3*.40*uShine);}
+ {vec2 w1=vec2(sin(uT*7.)*.018,cos(uT*9.)*.014)*uShine;float k1=1.-smoothstep(.12,.16,length(e0-vec2(-.17,.20)-w1)),k2=1.-smoothstep(.075,.105,length(e0-vec2(.18,-.20)+w1)),k3=smoothstep(.30,.46,-e0.y+.03*sin(uT*8.+e0.x*9.))*(1.-smoothstep(.5,.62,length(e0)));col+=vec3(1.,.98,.95)*(k1*mix(.55,1.1,uShine)+k2*mix(.12,.75,uShine)+k3*.40*uShine);}
  gl_FragColor=vec4(col,1.);
  #include <tonemapping_fragment>
  #include <colorspace_fragment>
@@ -136,9 +136,9 @@ const LIDV=EYEV.replace('void main(){vL=position;','uniform float uLS;varying fl
 const LIDF=`varying float vLH;varying vec3 vL,vP,vWN,vWP;uniform float uOpen,uSquint,uSide,uNight,uCurve,uSad;
 float arcD(vec2 e,float h,float A){float a=max(abs(h),.004),R=(A*A+a*a)/(2.*a);return h>0.?R-length(e-vec2(0.,h-R)):length(e-vec2(0.,h+R))-R;}uniform vec3 uFurC,uFurU,uRim,uSun,uSky,uGnd,uSunC;uniform sampler3D uF3;
 void main(){vec3 n=normalize(vL);vec2 e=vec2(asin(clamp(n.x,-1.,1.))*uSide,asin(clamp(n.y,-1.,1.)));
- float tl=mix(-.06,.10,uOpen)*(1.-uCurve)-uSad*.34;e=mat2(cos(tl),-sin(tl),sin(tl),cos(tl))*e; // 目じりが上がる（e.x>0 が外がわ）
+ float tl=-.64*(1.-uCurve*.6)-uSad*.16;e=mat2(cos(tl),-sin(tl),sin(tl),cos(tl))*e; // 目じりが下がる（e.x>0 が外がわ）
  float A=.70;e.x-=.06;
- float hu=mix(mix(-.24,.30,uCurve),.62-uSquint*.20,pow(uOpen,.6)),hl=mix(mix(.25,-.285,uCurve),.56-uSquint*.34,sqrt(uOpen));
+ float hu=mix(mix(-.24,.30,uCurve),0.50-uSquint*.20,pow(uOpen,.6))-.16*max(0.,e.x)*uOpen,hl=mix(mix(.25,-.285,uCurve),.56-uSquint*.34,sqrt(uOpen));
  float du=arcD(e,hu,A),dl=arcD(vec2(e.x,-e.y),hl,A);
  float in_=min(du,dl);
  // 目がしら
@@ -202,10 +202,10 @@ export class Dog{
     for(const s of[-1,1])for(let r=0;r<3;r++)for(let k=0;k<3;k++)add1([HC[0]+s*(.095+.024*k),HC[1]-.13-.03*r,HC[2]+.64-.045*k],norm([s,.05-.2*r,.22-.2*k]),.20+.03*k,.04+.03*r,.0035);
     const wg=new T.BufferGeometry();wg.setAttribute('position',new T.Float32BufferAttribute(pos,3));wg.setIndex(ix);this.whisk=new T.Mesh(wg,wm);this.whisk.renderOrder=4;this.head.add(this.whisk);
     this.head.traverse(o=>{o.frustumCulled=false});this.jaw.traverse(o=>{o.frustumCulled=false})}
-  // 顔：open=目のあき sad=ハの字 happy=にっこり目 shine=うるうる brow=まゆの上げ下げ tongue=舌 chL/chR=ほおの ふくらみ mess=たべかす
-  setFace(o){for(const e of this.eyes){e.eu.uOpen.value=clamp(o.open);e.eu.uShine.value=o.shine||0;e.lu.uSquint.value=o.squint||0;e.lu.uSad.value=o.sad||0;e.lu.uCurve.value=o.happy||0;e.eu.uPupil.value=o.pupil;e.eu.uGaze.value.set(clamp(o.gx||0,-.62,.62)-e.side*.12,clamp(o.gy||0,-.5,.5)+.02)}
+  // 顔：open=目のあき sad=ハの字 happy=にっこり目 shine=うるうる brow=まゆの上げ下げ tongue=舌 wink=かた目 cross=より目 browD=まゆの段ちがい chL/chR=ほおの ふくらみ mess=たべかす
+  setFace(o){for(const e of this.eyes){e.eu.uOpen.value=clamp(e.side>0?o.open*(1-(o.wink||0)):o.open);e.eu.uShine.value=o.shine||0;e.lu.uSquint.value=o.squint||0;e.lu.uSad.value=o.sad||0;e.lu.uCurve.value=Math.max(o.happy||0,e.side>0?o.wink||0:0);e.eu.uPupil.value=o.pupil;e.eu.uGaze.value.set(clamp(o.gx||0,-.62,.62)-e.side*(.10+(o.cross||0)*.52),clamp(o.gy||0,-.5,.5)+.02)}
     const t=o.tongue||0;this.tongue.position.z=this.D.j.HC[2]+this.tongue0[2]+t*.20;{const l=o.lick||0;this.tongue.rotation.set(this.D.j.JO+t*.32-l*1.05,(o.lickS||0)*l*.7,0);this.tongue.position.y=this.D.j.HC[1]+this.tongue0[1]+l*.07}
-    this.look.uBrow.value.set((o.brow||0)+(o.sad||0)*.5,-(o.sad||0)*.75+(o.angry||0)*.5,1);this.look.uMessN.value=o.mess||0;this.sh.uChew.value.set(o.chL||0,o.chR||0)}
+    this.look.uBrow.value.set((o.brow||0)+(o.sad||0)*.4,-(o.sad||0)*.40+(o.angry||0)*.5,(o.browD||0)*.05);this.look.uMessN.value=o.mess||0;this.sh.uChew.value.set(o.chL||0,o.chR||0)}
   apply(pose){this.pose=pose;const r=this.rig;r.solve(pose);const f=r.pack();for(let i=0;i<this.dqv.length;i++)this.dqv[i].fromArray(f,i*4);
     const M=(g,n)=>{const i=r.i[n],q=qmul(r.Gq,r.Q[i]),p=sub(r.world(r.P[i]),qrot(q,r.b[i].h));g.matrix.compose(new T.Vector3(...p),new T.Quaternion(...q),new T.Vector3(1,1,1));g.matrixWorldNeedsUpdate=true};M(this.head,'head');M(this.jaw,'jaw')}
   // 指の光線に いちばん近い体の点をさがす
