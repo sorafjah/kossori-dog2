@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0">
+<title>バレてないワン</title>
+<meta name="description" content="こっそり たべて、バレたら あまえて ごまかす。柴犬の3Dゲーム">
+<meta property="og:title" content="バレてないワン"><meta property="og:description" content="こっそり たべて、バレたら あまえて ごまかす。柴犬の3Dゲーム"><meta property="og:type" content="website"><meta property="og:url" content="https://sorafjah.github.io/kossori-dog2/"><meta property="og:image" content="https://sorafjah.github.io/kossori-dog2/ogp.jpg"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#cdbb9c">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path d='M5 3l6 5h10l6-5 1 14a12 11 0 0 1-24 0z' fill='%23cf8a4a'/><ellipse cx='16' cy='21' rx='7' ry='5.500' fill='%23fff8ec'/><circle cx='11' cy='14' r='2.200' fill='%23322'/><circle cx='21' cy='14' r='2.200' fill='%23322'/><ellipse cx='16' cy='19' rx='2.400' ry='1.700' fill='%23322'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=2026-12-25a">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"}}</script>
+</head>
+<body>
+<!-- build: 2026-12-25a -->
+<canvas id="c" aria-label="だいどころと しばいぬ"></canvas>
+<div id="load">おなかを すかせています…</div>
+<div id="zone"></div>
+<div id="stick"><i></i></div>
+<div id="hud">
+  <button id="help" aria-label="あそびかた">？</button>
+  <button id="sn" aria-label="おとを けす"><svg viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 19V5L7.500 9.500z" fill="currentColor"/><path class="w" d="M15 9a4 4 0 0 1 0 6M17.500 6.500a8 8 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path class="x" d="M15.500 9.500l5 5m0-5l-5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+  <button id="bk" aria-label="たべもの ずかん"><span id="foods"></span></button>
+</div>
+<div id="bub" role="status"></div><div id="tip" role="status"></div><div id="hid">かくれた！</div><div id="big" aria-hidden="true"></div>
+<div id="meter"><svg viewBox="0 0 32 32"><path d="M16 28C-4 14 5 2 16 10 27 2 36 14 16 28z" fill="#ef6f7a"/></svg><div class="bar"><b id="mf"></b></div><div class="tm"><b id="mt"></b></div></div>
+<div id="ch"></div>
+<button id="act" data-m=""><svg class="t" viewBox="0 0 48 48"><path d="M12 19a24 13 0 0 0 24 0c4 12-3 19-12 19S8 31 12 19z" fill="#8e3f35"/><path d="M17 32c3-4 11-4 14 0-2 4-12 4-14 0z" fill="#ef9a90"/><path d="M8 16c5 6 27 6 32 0" stroke="currentColor" stroke-width="3" fill="none" stroke-linecap="round"/></svg><svg class="k" viewBox="0 0 48 48"><path d="M9 7l8 7h14l8-7 1 17c0 11-7 17-16 17S8 35 8 24z" fill="#cf8a4a"/><ellipse cx="24" cy="33" rx="8" ry="6" fill="#fff8ec"/><ellipse cx="24" cy="30" rx="3" ry="2" fill="#33231b"/><ellipse cx="16" cy="23" rx="7" ry="6" fill="#fff8ec" stroke="#cf8a4a"/><ellipse cx="32" cy="23" rx="7" ry="6" fill="#fff8ec" stroke="#cf8a4a"/><path d="M14 20v3M18 20v3M30 20v3M34 20v3" stroke="#cf8a4a" stroke-width="1.500" stroke-linecap="round"/></svg><span id="al">かくれる</span></button>
+<div id="ver"></div><div id="fade"></div>
+
+<section id="how" class="ov"><div class="card scroll">
+  <h1>バレてないワン</h1>
+  <div class="steps">
+    <figure><svg viewBox="0 0 120 84"><path d="M0 74h120" stroke="#c9a77c" stroke-width="3"/><use href="#ow" x="78" y="2"/><g font-size="15" font-weight="700" fill="#6d8f7c"><text x="66" y="18">♪</text><text x="76" y="30">♪</text></g><use href="#sb" x="4" y="32"/><path d="M34 80h20" stroke="#cf8a4a" stroke-width="2.500" stroke-dasharray="3 5" stroke-linecap="round"/></svg><figcaption><b>はなうたの あいだに</b><i>ひだり</i>で あるく。<br>すこし たおすと しのびあし、おおきく たおすと はしる（<ruby>音<rt>おと</rt></ruby>が でる）</figcaption></figure>
+    <figure><svg viewBox="0 0 120 84"><path d="M0 74h120" stroke="#c9a77c" stroke-width="3"/><use href="#sb" x="10" y="32"/><g transform="translate(66 40) scale(.62)"><path d="M8 28c0-9 7-16 15-15 5-5 17-2 17 7 5 6 1 16-7 16-5 5-13 4-16 0-5 0-9-3-9-8z" fill="#c2752f" stroke="#8a4a1c" stroke-width="3"/></g><circle cx="102" cy="54" r="15" fill="#c05f44"/><path d="M95 50a13 7 0 0 0 14 0c2 7-2 11-7 11s-9-4-7-11z" fill="#fff8ec"/><path d="M84 30l-5 8M92 26l-2 9" stroke="#c05f44" stroke-width="3" stroke-linecap="round"/></svg><figcaption><b>おしている あいだ たべる</b>「ん？」が でたら ゆびを はなして！ くちの まわりを なめれば しらんぷり</figcaption></figure>
+    <figure><svg viewBox="0 0 120 84"><use href="#kao" x="18" y="8"/><path d="M92 26c-10-9-4-19 4-12 8-7 14 3 4 12l-4 4z" fill="#ef6f7a"/><path d="M104 52c-7-6-3-13 3-8 5-5 10 2 3 8l-3 3z" fill="#ef6f7a"/></svg><figcaption><b>バレたら あまえる</b>かいぬしの きぶんに あう あまえかたを おしつづける。あきられたら べつの かわいさで</figcaption></figure>
+  </div>
+  <p class="pc">パソコン：やじるしキーで しのびあし（Shift を おすと はしる）、スペースで たべる・かくれる、1〜4 で あまえる</p>
+  <button id="start" class="go">はじめる</button>
+</div></section>
+<section id="book" class="ov" hidden><div class="card"><h2>たべもの ずかん</h2><ul id="blist" class="scroll"></ul><button id="bclose" class="go">もどる</button></div></section>
+<section id="end" class="ov" hidden><div class="card"><h2>ごちそうさまでした</h2><p id="rc"></p><ul id="rs"></ul><button id="again" class="go">もういちど</button></div></section>
+<div id="rot"><div><svg viewBox="0 0 80 60" width="110"><rect x="8" y="8" width="24" height="42" rx="4" fill="none" stroke="#5b4636" stroke-width="3"/><rect x="28" y="22" width="44" height="26" rx="4" fill="#fff8ee" stroke="#c05f44" stroke-width="3"/><path d="M40 14c8-4 16-2 20 4" stroke="#c05f44" stroke-width="3" fill="none" stroke-linecap="round"/></svg><p>よこむきに すると<br>だいどころが ひろく みえます</p><button id="rotB" class="go">このまま あそぶ</button></div></div>
+<svg width="0" height="0" style="position:absolute"><defs>
+  <g id="ow"><path d="M4 72V44c0-14 26-14 26 0v28z" fill="#7fa08d"/><path d="M9 44h16v24H9z" fill="#f4ead8"/><circle cx="17" cy="20" r="13" fill="#85583b"/><circle cx="17" cy="6" r="6" fill="#85583b"/></g>
+  <g id="sb"><path d="M10 40c-2-8 2-14 10-14h18c8 0 10 6 9 14z" fill="#cf8a4a"/><path d="M12 28C2 26 4 12 13 15c6 3 2 9-2 8" fill="none" stroke="#cf8a4a" stroke-width="6" stroke-linecap="round"/><path d="M38 6l5 4h9l5-4 1 11c0 8-5 12-10 12s-11-4-11-12z" fill="#cf8a4a"/><ellipse cx="49" cy="22" rx="6.500" ry="5" fill="#fff8ec"/><circle cx="43.500" cy="15.500" r="1.800" fill="#33231b"/><circle cx="52.500" cy="15.500" r="1.800" fill="#33231b"/><ellipse cx="49" cy="20" rx="2.200" ry="1.500" fill="#33231b"/><path d="M15 38v4M24 38v4M34 38v4M43 38v4" stroke="#fff8ec" stroke-width="5" stroke-linecap="round"/></g>
+  <g id="kao"><path d="M4 8l14 10h24L56 8l2 28c0 20-13 30-28 30S2 56 2 36z" fill="#cf8a4a"/><ellipse cx="30" cy="50" rx="17" ry="13" fill="#fff8ec"/><circle cx="16" cy="34" r="8" fill="#33231b"/><circle cx="44" cy="34" r="8" fill="#33231b"/><g fill="#fff"><circle cx="13.500" cy="31" r="3"/><circle cx="41.500" cy="31" r="3"/><circle cx="18.500" cy="37.500" r="1.700"/><circle cx="46.500" cy="37.500" r="1.700"/></g><path d="M10 21l9-4M50 21l-9-4" stroke="#fff8ec" stroke-width="4" stroke-linecap="round"/><ellipse cx="30" cy="45" rx="5" ry="3.500" fill="#33231b"/><path d="M30 48v5c-3 4-8 3-9 0M30 53c3 4 8 3 9 0" stroke="#33231b" stroke-width="2" fill="none" stroke-linecap="round"/></g>
+</defs></svg>
+<script type="module" src="js/main.js?v=2026-12-25a"></script>
+</body></html>
