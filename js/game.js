@@ -1,6 +1,6 @@
 // 遊びの中身。絵や音は h（呼びだし口）を通すので、ここだけ node で早回しできる
-import {CFG} from './cfg.js?v=2026-12-25c';
-import {FOODS,SPOT,BED,HIDE,SEAT,BOXH} from './room.js?v=2026-12-25c';
+import {CFG} from './cfg.js?v=2026-12-25d';
+import {FOODS,SPOT,BED,HIDE,SEAT,BOXH} from './room.js?v=2026-12-25d';
 const cl=(x,a=0,b=1)=>x<a?a:x>b?b:x,R=(a,b)=>a+Math.random()*(b-a),PI=Math.PI,wrap=a=>{while(a>PI)a-=2*PI;while(a<-PI)a+=2*PI;return a},pick=a=>a[Math.random()*a.length|0];
 export const TRICKS=[['tilt','とぼける'],['ote','おて'],['uru','へんがお'],['onaka','ぽんぽこ']];
 // 気分：顔、ポーズ、せりふ、いちばん効く甘え方
