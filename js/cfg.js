@@ -1,5 +1,5 @@
 // 調整値はここにまとめる（1単位 = 14cm）
-export const VERSION='2026-12-25d';
+export const VERSION='2026-12-25e';
 export const CFG={
   furDensity:5.2,      // 毛の細かさ
   combBack:3,          // なでた毛が もどるまでの秒数

@@ -1,9 +1,9 @@
 // 柴犬の見た目：毛の層、目、まぶた、鼻、ひげ、舌。形の動きは rig.js の数字だけで決まる
 import * as T from 'three';
-import {coat,COATS} from './coat.js?v=2026-12-25d';
-import {furTexture} from './fur3d.js?v=2026-12-25d';
-import {Rig,skin,clamp,qrot,qconj,qmul,sub,add,mul,norm,len} from './rig.js?v=2026-12-25d';
-import {CFG} from './cfg.js?v=2026-12-25d';
+import {coat,COATS} from './coat.js?v=2026-12-25e';
+import {furTexture} from './fur3d.js?v=2026-12-25e';
+import {Rig,skin,clamp,qrot,qconj,qmul,sub,add,mul,norm,len} from './rig.js?v=2026-12-25e';
+import {CFG} from './cfg.js?v=2026-12-25e';
 
 const SKIN=n=>/*glsl*/`
 uniform vec4 uDQ[${n*2}];

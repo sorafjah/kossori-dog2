@@ -1,7 +1,7 @@
 // 姿勢のもと。書いていない数字は「立つ」と同じ。左右対称の足は f / h でまとめて書ける。
-import {KEYS,KI} from './rig.js?v=2026-12-25d';
+import {KEYS,KI} from './rig.js?v=2026-12-25e';
 const T={tp:78,tcp:36,tkp:40,ty:0,tcy:7,tky:9};   // まき尾
-const stand={px:0,py:2.5,pz:-1.2,rp:0,ry:0,rr:0,hp:4,n1p:-4,n2p:-2,...T,jaw:-3,
+const stand={px:0,py:2.5,pz:-1.2,rp:0,ry:0,rr:0,hp:4,n1p:-4,n2p:-2,...T,jaw:-7,
   f:{x:.32,y:.18,z:.86,d:0,e:3,t:80,ox:0,oy:0,oz:-1},h:{x:.35,y:.18,z:-1.45,d:14,e:4,t:80,ox:.12,oy:.1,oz:1}};
 const P={stand,
  sit:{py:.80,pz:-.86,rp:-46,s1p:-8,s2p:0,cp:4,sq:.12,n1p:24,n2p:16,hp:6,
@@ -19,7 +19,7 @@ const P={stand,
   f:{x:.34,y:.17,z:.95,d:16,e:3,t:84,ox:.25,oy:.1,oz:-1},h:{x:.46,y:.16,z:-1.15,d:46,e:8,t:88,ox:.4,oy:.5,oz:1}},
  up:{py:2.30,pz:-.75,rp:-58,s1p:-4,s2p:0,cp:6,n1p:24,n2p:16,hp:10,
   f:{x:.32,y:4.28,z:1.66,d:84,e:0,t:88,ox:.1,oy:-1,oz:-.3},h:{x:.42,y:.18,z:-.98,d:10,e:5,t:80,ox:.12,oy:.1,oz:1}}};
-P.paw={...P.sit,rr:3,hr:-5,f:null,fL:P.sit.f&&{...P.sit.f},fR:{x:-.40,y:3.45,z:2.35,d:96,e:-4,t:70,ox:-.25,oy:-1,oz:-.2}};delete P.paw.f;
+P.paw={...P.sit,rr:3,hr:-5,f:null,fL:P.sit.f&&{...P.sit.f},fR:{x:-.46,y:3.45,z:2.95,d:96,e:-4,t:70,ox:-.25,oy:-1,oz:-.2}};delete P.paw.f;
 P.tilt={...P.sit,hr:24,hy:-4,n2p:12};
 P.eat={...P.stand,rp:6,s2p:8,cp:14,n1p:58,n2p:30,hp:46,f:{...stand.f,z:.98}};
 // 体の大きさ（build/sculpt.py の KB と そろえる）

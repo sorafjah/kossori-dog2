@@ -1,5 +1,5 @@
 // 毛なみ：もとの形の座標から、毛の長さ・流れ・柄を決める（柄をかえれば別のネコになる）
-import {clamp,smooth,lerp,norm,sub,dot,mul,mix,add} from './rig.js?v=2026-12-25d';
+import {clamp,smooth,lerp,norm,sub,dot,mul,mix,add} from './rig.js?v=2026-12-25e';
 const H=(x,y,z)=>{let h=Math.imul(x,374761393)^Math.imul(y,668265263)^Math.imul(z,1274126177);h=Math.imul(h^h>>>13,1274126177);return((h^h>>>16)>>>0)/4294967296};
 export const noise=(x,y,z)=>{const a=Math.floor(x),b=Math.floor(y),c=Math.floor(z),f=smooth(x-a),g=smooth(y-b),h=smooth(z-c),L=lerp;return L(L(L(H(a,b,c),H(a+1,b,c),f),L(H(a,b+1,c),H(a+1,b+1,c),f),g),L(L(H(a,b,c+1),H(a+1,b,c+1),f),L(H(a,b+1,c+1),H(a+1,b+1,c+1),f),g),h)};
 const st=(a,b,x)=>smooth((x-a)/(b-a)),bump=(x,w)=>Math.exp(-x*x/(w*w));
@@ -39,6 +39,9 @@ export function coat(data,geo,c){const{n,pos,nor,tag,euv}=geo,HC=data.HC,bn=Obje
       const ck=st(.20,.40,hax+(.10-hy)*.45+(n2-.5)*.08)*st(.10,-.12,hy-.10*st(.3,.5,hax)*st(-.1,.2,hz)+(nz-.5)*.10)*st(-.20,.02,hz+hax*.25),mu=st(.030,.12,hax+(-.05-hy)*.55)*st(-.01,-.12,hy)*st(.20,.42,hz),th=st(-.215,-.275,hy);
       const hw=Math.max(ck,mu,th);
       if(hy<-.26&&(g===0||hz<.2))l=Math.max(l,.16*st(-.26,-.36,hy));L=lerp(L,l,head);f=mix(f,hf,head);s=lerp(s,hs,head);base=mix(base,hb,head);w=lerp(w,hw,head);lay=lerp(lay,.78,head);breath*=1-head}
+    // あご・のど・首まわり：ほおの白から むねの白まで、なめらかな1本のさかい目で つなぐ
+    if(!ear&&(g<3)){const k=st(.02,-.14,hy)*st(-1.35,-.95,hy)*st(.52,.36,hz),az=-.12+.85*Math.min(0,hy),an=Math.atan2(hax,hz-az)*57.3+(nz-.5)*16+(n2-.5)*10,A=lerp(98,50,st(-.05,-.95,hy));
+      w=lerp(w,st(A+9,A-9,an),k);const fk=k*Math.max(st(.30,.05,hz)*st(-.12,-.34,hy),st(.22,.40,hax)*st(.36,.14,hz)*st(.0,-.20,hy)*.85);L=lerp(L,.175,fk);lay=lerp(lay,.80,fk);f=mix(f,norm([hx*.35,-1,-.45]),fk*.75);s*=1-k*st(A+40,A,an)}
     if(ear){const u=euv[i*2]/127,v=euv[i*2+1]/127,inn=ear===2;w=0;s=0;breath=0;const bo=data.bones.find(b=>b.n===(x>0?'earL':'earR'));f=norm(sub(bo.t,bo.h));
       if(inn){L=lerp(.0,.06,st(.35,.9,Math.abs(u))*st(.8,.1,v));L=Math.max(L,.13*st(.42,-.05,v));base=[...c.earIn];pink=.42*st(-.1,.25,v)*(1-st(.6,1,Math.abs(u))*.5);lay=.55;f=norm(add(f,[-Math.sign(x)*.1,0,.9]));ao=lerp(.68,1,st(-.05,.6,v))}
       else{L=lerp(.075,.035,st(0,.7,v));lay=.8;base=mix(c.base,c.dark,.30*st(.55,1,v)+.12*st(.7,1,Math.abs(u)))}}
