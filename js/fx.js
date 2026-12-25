@@ -6,6 +6,8 @@ const ART={heart:g=>{g.fillStyle='#ef6f7a';g.beginPath();g.moveTo(64,112);g.bezi
  puff:g=>{const q=g.createRadialGradient(64,64,6,64,64,60);q.addColorStop(0,'rgba(255,246,228,.8)');q.addColorStop(1,'rgba(255,246,228,0)');g.fillStyle=q;g.fillRect(0,0,128,128)},
  star:g=>{g.fillStyle='#ffe28a';g.beginPath();for(let i=0;i<8;i++){const a=i*Math.PI/4,r=i%2?16:58;g.lineTo(64+Math.sin(a)*r,64-Math.cos(a)*r)}g.fill()},
  sweat:g=>{g.fillStyle='#8cc7e8';g.beginPath();g.moveTo(64,10);g.bezierCurveTo(110,76,100,118,64,118);g.bezierCurveTo(28,118,18,76,64,10);g.fill();g.fillStyle='rgba(255,255,255,.8)';g.beginPath();g.ellipse(48,84,8,14,.3,0,7);g.fill()},
+ zzz:g=>{g.fillStyle='#fffaf0';g.strokeStyle='#6f8fa6';g.lineWidth=12;g.lineJoin='round';g.font='700 92px "BIZ UDPGothic",sans-serif';g.textAlign='center';g.textBaseline='middle';g.strokeText('z',64,58);g.fillText('z',64,58)},
+ bikkuri:g=>{g.lineJoin='round';g.strokeStyle='#c0452f';g.fillStyle='#ffe08a';g.lineWidth=12;g.beginPath();g.moveTo(48,14);g.lineTo(80,14);g.lineTo(71,78);g.lineTo(57,78);g.closePath();g.stroke();g.fill();g.beginPath();g.arc(64,102,12,0,7);g.stroke();g.fill()},
  smell:g=>{g.strokeStyle='rgba(255,240,205,.95)';g.lineWidth=10;g.lineCap='round';g.beginPath();g.moveTo(52,116);g.bezierCurveTo(16,84,104,58,64,14);g.stroke()}};
 export class Fx{
   constructor(s){this.s=s;this.tx={};for(const k in ART)this.tx[k]=cv(ART[k]);this.L=[];this.free={};

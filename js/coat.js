@@ -1,5 +1,5 @@
 // 毛なみ：もとの形の座標から、毛の長さ・流れ・柄を決める（柄をかえれば別のネコになる）
-import {clamp,smooth,lerp,norm,sub,dot,mul,mix,add} from './rig.js?v=2026-12-25f';
+import {clamp,smooth,lerp,norm,sub,dot,mul,mix,add} from './rig.js?v=2026-12-25g';
 const H=(x,y,z)=>{let h=Math.imul(x,374761393)^Math.imul(y,668265263)^Math.imul(z,1274126177);h=Math.imul(h^h>>>13,1274126177);return((h^h>>>16)>>>0)/4294967296};
 export const noise=(x,y,z)=>{const a=Math.floor(x),b=Math.floor(y),c=Math.floor(z),f=smooth(x-a),g=smooth(y-b),h=smooth(z-c),L=lerp;return L(L(L(H(a,b,c),H(a+1,b,c),f),L(H(a,b+1,c),H(a+1,b+1,c),f),g),L(L(H(a,b,c+1),H(a+1,b,c+1),f),L(H(a,b+1,c+1),H(a+1,b+1,c+1),f),g),h)};
 const st=(a,b,x)=>smooth((x-a)/(b-a)),bump=(x,w)=>Math.exp(-x*x/(w*w));

@@ -1,13 +1,13 @@
 // 柴犬の動き：姿勢をなめらかにまぜ、歩き・しっぽ・顔を足す。何をするかは game.js が決める
-import {KI,clamp,lerp,smooth,sub,qrot,qconj,qmul} from './rig.js?v=2026-12-25f';
-import {POSES} from './poses.js?v=2026-12-25f';
+import {KI,clamp,lerp,smooth,sub,qrot,qconj,qmul} from './rig.js?v=2026-12-25g';
+import {POSES} from './poses.js?v=2026-12-25g';
 const k=KI,S=Math.sin,C=Math.cos,PI2=Math.PI*2,LEG=['hL','fL','hR','fR'];
 const face0={open:.9,sad:0,happy:0,shine:0,brow:0,pupil:.5,squint:0,tongue:0,chL:0,chR:0,mess:0,lick:0,lickS:0,wink:0,cross:0,browD:0,jaw:-3,ef:0,eL:0,eR:0,angry:0};
 export class DogAct{
-  constructor(dog){this.dog=dog;this.B=new Float32Array(POSES.sit);this.P=new Float32Array(this.B);this.T=new Float32Array(this.B);this.pose='sit';this.eatT=0;this.F={...face0};this.f={};this.gw=0;this.run=0;this.cyc=0;this.v=0;this.happy=.3;this.wag=0;this.t=0;this.blinkT=2;this.bl=0;this.hy=0;this.hpAdd=0;this.gx=0;this.gy=0;this.look=null;this.biteT=9;this.chew=0;this.lickN=0;this.air=0;this.rate=9;this.mw={};this.sniff=0;this.shake=0;this.wob=0;this.steps=[];this.tilt=0;this.nod=0;this.stiff=0;this.jx=0;this.jv=0;this.a0=0;this.p0='sit'}
+  constructor(dog,PS=POSES){this.dog=dog;this.PS=PS;this.jig=1;this.B=new Float32Array(PS.sit);this.P=new Float32Array(this.B);this.T=new Float32Array(this.B);this.pose='sit';this.eatT=0;this.F={...face0};this.f={};this.gw=0;this.run=0;this.cyc=0;this.v=0;this.happy=.3;this.wag=0;this.t=0;this.blinkT=2;this.bl=0;this.hy=0;this.hpAdd=0;this.gx=0;this.gy=0;this.look=null;this.biteT=9;this.chew=0;this.lickN=0;this.air=0;this.rate=9;this.mw={};this.sniff=0;this.shake=0;this.wob=0;this.steps=[];this.tilt=0;this.nod=0;this.stiff=0;this.jx=0;this.jv=0;this.a0=0;this.p0='sit'}
   bite(){this.biteT=0;this.jv+=.8;this.chew=.75}
   // しっぽが どれだけ右左に ふれたか（物に当たる判定に使う）
-  tick(dt){const{B,P}=this,t=this.t+=dt;let T=POSES[this.pose];if(this.pose==='eat'&&this.eatT<1){for(let i=0;i<B.length;i++)this.T[i]=lerp(POSES.stand[i],T[i],this.eatT);T=this.T}
+  tick(dt){const{B,P}=this,t=this.t+=dt;let T=this.PS[this.pose];if(this.pose==='eat'&&this.eatT<1){for(let i=0;i<B.length;i++)this.T[i]=lerp(this.PS.stand[i],T[i],this.eatT);T=this.T}
     const a=1-Math.exp(-dt*this.rate);for(let i=0;i<B.length;i++){B[i]+=(T[i]-B[i])*a;P[i]=B[i]}
     // ---- 歩く・走る
     const mv=this.v>.25,gw=this.gw+=((mv?1:0)-this.gw)*(1-Math.exp(-dt*12)),r=this.run,duty=lerp(.66,.36,r),SL=lerp(1.12,1.75,r),fr=Math.max(this.v,.3)*duty/SL;const c0=this.cyc;if(mv)this.cyc+=dt*fr;this.steps.length=0;
@@ -23,7 +23,7 @@ export class DogAct{
     // ---- 息
     const br=S(t*(2.2+this.run*7));// おにくの ぽよん：ばねで ゆれる
     if(this.a0>.15&&!this.air)this.jv-=2.6;this.a0=this.air;if(this.p0!==this.pose){this.p0=this.pose;this.jv+=this.pose==='belly'?2.4:1}this.jv-=this.steps.length*(this.run>.5?.75:.32);
-    this.jv+=(-190*this.jx-6.5*this.jv)*dt;this.jx=clamp(this.jx+this.jv*dt,-.12,.17);this.dog.sh.uBreath.value=.022*br+this.jx;P[k.cp]-=.8*br;
+    this.jv+=(-190*this.jx-6.5*this.jv)*dt;this.jx=clamp(this.jx+this.jv*dt,-.12,.17);this.dog.sh.uBreath.value=.022*br+this.jx*this.jig;P[k.cp]-=.8*br;
     // ---- かみつく・もぐもぐ
     this.biteT+=dt;const f={...face0,...this.f};if(this.biteT<.34){const u=this.biteT/.34,o=S(Math.PI*Math.min(1,u*1.25));P[k.n1p]+=(-7+20*u)*o;P[k.hp]+=(-10+22*u)*o*.8;P[k.pz]+=.10*o;f.jaw=26*o;f.tongue=0}
     if(this.chew>0){this.chew-=dt;const q=t*19;f.jaw=Math.max(f.jaw,3+5*S(q));f.chL=1+.5*S(q*.5);f.chR=1-.5*S(q*.5);P[k.hr]+=2.2*S(q*.5);P[k.eL]+=5*S(q);P[k.eR]+=5*S(q)}
@@ -38,6 +38,7 @@ export class DogAct{
     const m=P[k.rr]<-90?-1:1;P[k.hy]+=this.hy*m;P[k.hp]+=this.hpAdd+this.nod;P[k.hr]+=this.tilt;P[k.n1y]+=this.hy*.22;P[k.n2y]+=this.hy*.18;
     if(this.sniff>0){P[k.hp]+=2.2*S(t*24)*this.sniff;P[k.n1p]+=1.5*S(t*24)*this.sniff}if(this.shake>0){P[k.px]+=.02*S(t*62)*this.shake;P[k.hr]+=1.2*S(t*57)*this.shake}
     P[k.jaw]+=F.jaw+3;P[k.ef]+=F.ef;P[k.eL]+=F.eL;P[k.eR]+=F.eR;
+    if(this.extra)this.extra(P,t,dt);
     // ---- 姿勢ごとの ふくらみ
     const N=this.dog.morN;for(let i=0;i<N.length;i++){const on=(N[i]===this.pose||(N[i]==='sit'&&(this.pose==='paw'||this.pose==='tilt'))||(N[i]==='lie'&&this.pose==='hide'))?(this.pose==='eat'?this.eatT:1):0;this.dog.mw[i]+=(on-this.dog.mw[i])*a}
     this.dog.setFace({...F,open:F.open*bl,gx:this.gx,gy:this.gy});this.dog.eyeT.value=t;this.dog.sh.uTime.value=t;this.dog.apply(P);this.dog.relax(dt)}
