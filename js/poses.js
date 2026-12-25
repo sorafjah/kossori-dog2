@@ -1,5 +1,5 @@
 // 姿勢のもと。書いていない数字は「立つ」と同じ。左右対称の足は f / h でまとめて書ける。
-import {KEYS,KI} from './rig.js?v=2026-12-25b';
+import {KEYS,KI} from './rig.js?v=2026-12-25c';
 const T={tp:78,tcp:36,tkp:40,ty:0,tcy:7,tky:9};   // まき尾
 const stand={px:0,py:2.5,pz:-1.2,rp:0,ry:0,rr:0,hp:4,n1p:-4,n2p:-2,...T,jaw:-3,
   f:{x:.32,y:.18,z:.86,d:0,e:3,t:80,ox:0,oy:0,oz:-1},h:{x:.35,y:.18,z:-1.45,d:14,e:4,t:80,ox:.12,oy:.1,oz:1}};

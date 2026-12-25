@@ -1,6 +1,6 @@
 // 遊びの中身。絵や音は h（呼びだし口）を通すので、ここだけ node で早回しできる
-import {CFG} from './cfg.js?v=2026-12-25b';
-import {FOODS,SPOT,BED,HIDE,SEAT,BOXH} from './room.js?v=2026-12-25b';
+import {CFG} from './cfg.js?v=2026-12-25c';
+import {FOODS,SPOT,BED,HIDE,SEAT,BOXH} from './room.js?v=2026-12-25c';
 const cl=(x,a=0,b=1)=>x<a?a:x>b?b:x,R=(a,b)=>a+Math.random()*(b-a),PI=Math.PI,wrap=a=>{while(a>PI)a-=2*PI;while(a<-PI)a+=2*PI;return a},pick=a=>a[Math.random()*a.length|0];
 export const TRICKS=[['tilt','とぼける'],['ote','おて'],['uru','へんがお'],['onaka','ぽんぽこ']];
 // 気分：顔、ポーズ、せりふ、いちばん効く甘え方
@@ -99,13 +99,13 @@ export class Game{
     if(q!==this.trick){this.trick=q;this.trT=0;if(q)this.h.sfx({tilt:'fue',ote:'wafu',uru:'buu',onaka:'koron'}[q])}
     const t=this.trT;let gain=-2.2;
     if(q){const good=q===this.mood.best,fr=this.fresh[q];this.fresh[q]=Math.max(.12,fr-dt/CFG.begTire*(good?.55:1));gain=(good?CFG.begGood:CFG.begBad)*(.25+.75*fr)*cl(t/.35);this.good=good&&fr>.3;this.fxT=(this.fxT||0)+dt;if(this.fxT>(good?.22:.8)&&t>.4){this.fxT=0;this.h.heart(good)}}else this.good=false;
-    if(!q){A.pose='sit';const w=Math.sin(this.sT*.9);A.f={open:.9,pupil:.35,ef:14,brow:.5,browD:Math.sin(this.sT*5)>0?.7:-.7,chL:1.1,chR:1.1};A.gazeX=w>0?.6:-.6;A.gazeY=-.05;A.happy=.15}
+    if(!q){A.pose='sit';const w=Math.sin(this.sT*.9);A.f={open:1,pupil:.7,ef:18,sad:.3,brow:.4+.3*Math.sin(this.sT*5),chL:1.1,chR:1.1};A.gazeX=w>0?.38:-.38;A.gazeY=.05;A.happy=.15}
     // とぼける：上を見て ふけない口ぶえ、まゆが ぴょこぴょこ
-    if(q==='tilt'){A.pose='sit';A.look=null;const s=Math.sin(t*1.7)>=0?1:-1,b=Math.sin(t*9);this.ts=(this.ts??0)+(s-(this.ts??0))*Math.min(1,dt*7);A.tilt=13*this.ts;A.nod=-24;A.gazeX=.55*s;A.gazeY=.42;A.f={open:.95,pupil:.3,brow:.9,browD:b,chL:.7+.5*b,chR:.7+.5*b,jaw:5+3*b,eL:b*7,eR:-b*7};A.happy=.35}
-    // おて：てへっと かた目をつぶって 舌をぺろ
-    if(q==='ote'){A.pose='paw';A.nod=Math.sin(t*9)*3;const w=Math.sin(t*2.2)>-.2;A.tilt=w?-10:4;A.f={open:.95,pupil:.5,tongue:1,jaw:13,brow:.5,browD:w?-.8:0,wink:w?1:0};A.happy=.8}
+    if(q==='tilt'){A.pose='sit';A.look=null;const s=Math.sin(t*1.7)>=0?1:-1,b=Math.sin(t*9);this.ts=(this.ts??0)+(s-(this.ts??0))*Math.min(1,dt*7);A.tilt=13*this.ts;A.nod=-24;A.gazeX=.55*s;A.gazeY=.42;A.f={open:1,pupil:.6,brow:.7+.4*b,chL:.7+.5*b,chR:.7+.5*b,jaw:5+3*b,eL:b*7,eR:-b*7};A.happy=.35}
+    // おて：にぱっと わらって 舌をぺろ
+    if(q==='ote'){A.pose='paw';A.nod=Math.sin(t*9)*3;const w=Math.sin(t*2.2)>-.2;A.tilt=w?-10:4;A.f={open:.95,pupil:.7,tongue:.9,jaw:15,brow:.5,happy:w?1:0};if(w)A.f.open=0;A.happy=.8}
     // へんがお：より目、ぷくぷくの ほっぺ、べろ、まゆ段ちがい
-    if(q==='uru'){A.pose='sit';const s=Math.sin(t*5);A.tilt=s*9;A.nod=2;A.look=this.h.eye();A.gazeX=0;A.gazeY=-.12;A.f={open:1,pupil:.12,cross:1,tongue:1,jaw:15,chL:1.5+.3*s,chR:1.5-.3*s,brow:.8,browD:Math.sin(t*2.5)>0?1:-1,eL:s*22,eR:s*22,noBlink:1};A.happy=.5}
+    if(q==='uru'){A.pose='sit';const s=Math.sin(t*5);A.tilt=s*9;A.nod=2;A.look=this.h.eye();A.gazeX=0;A.gazeY=-.12;A.f={open:1,pupil:.45,cross:1,tongue:1,jaw:15,chL:1.5+.3*s,chR:1.5-.3*s,brow:.8,browD:Math.sin(t*2.5)>0?1:-1,eL:s*22,eR:s*22,noBlink:1};A.happy=.5}
     // ぽんぽこ：ひっくりかえって おなかを ゆらす
     if(q==='onaka'){A.pose='belly';A.rate=6;A.look=null;const s=Math.sin(t*5.5);A.tilt=s*8;A.f={open:.8,pupil:.6,tongue:.9,jaw:14,happy:t>.8?1:0};if(t>.8){A.f.open=0;if((t*1.75|0)!==((t-dt)*1.75|0)){A.jv+=2.3;this.h.sfx('pon')}}A.happy=.8}
     this.meter=cl(this.meter+gain/100*dt);if(this.moodT>4.6||(this.moodT>2.6&&this.fresh[this.mood.best]<.25))this.nextMood();
