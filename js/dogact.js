@@ -1,6 +1,6 @@
 // 柴犬の動き：姿勢をなめらかにまぜ、歩き・しっぽ・顔を足す。何をするかは game.js が決める
-import {KI,clamp,lerp,smooth,sub,qrot,qconj,qmul} from './rig.js?v=2026-12-25e';
-import {POSES} from './poses.js?v=2026-12-25e';
+import {KI,clamp,lerp,smooth,sub,qrot,qconj,qmul} from './rig.js?v=2026-12-25f';
+import {POSES} from './poses.js?v=2026-12-25f';
 const k=KI,S=Math.sin,C=Math.cos,PI2=Math.PI*2,LEG=['hL','fL','hR','fR'];
 const face0={open:.9,sad:0,happy:0,shine:0,brow:0,pupil:.5,squint:0,tongue:0,chL:0,chR:0,mess:0,lick:0,lickS:0,wink:0,cross:0,browD:0,jaw:-3,ef:0,eL:0,eR:0,angry:0};
 export class DogAct{

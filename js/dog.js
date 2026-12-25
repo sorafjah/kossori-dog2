@@ -1,9 +1,9 @@
 // 柴犬の見た目：毛の層、目、まぶた、鼻、ひげ、舌。形の動きは rig.js の数字だけで決まる
 import * as T from 'three';
-import {coat,COATS} from './coat.js?v=2026-12-25e';
-import {furTexture} from './fur3d.js?v=2026-12-25e';
-import {Rig,skin,clamp,qrot,qconj,qmul,sub,add,mul,norm,len} from './rig.js?v=2026-12-25e';
-import {CFG} from './cfg.js?v=2026-12-25e';
+import {coat,COATS} from './coat.js?v=2026-12-25f';
+import {furTexture} from './fur3d.js?v=2026-12-25f';
+import {Rig,skin,clamp,qrot,qconj,qmul,sub,add,mul,norm,len} from './rig.js?v=2026-12-25f';
+import {CFG} from './cfg.js?v=2026-12-25f';
 
 const SKIN=n=>/*glsl*/`
 uniform vec4 uDQ[${n*2}];
@@ -74,7 +74,7 @@ void main(){
  // 鼻の下のすじ、口もと
  float ph=(1.-smoothstep(.004,.011,abs(hq.x)))*step(hq.y,-.07)*step(-.20,hq.y)*step(.60,hq.z)*hd;base*=1.-ph*.72;
  // ふとまゆ（気持ちで うごく）
- {float sd=sign(hq.x);vec2 b=vec2(abs(hq.x)-.200,hq.y-.300-uBrow.x*.06-sd*uBrow.z);float an=uBrow.y-.50,cs=cos(an),sn=sin(an);b=mat2(cs,-sn,sn,cs)*b;b.y+=b.x*b.x*.7;vec2 e=b/vec2(.128,.058);float m=(1.-smoothstep(.88,1.06,pow(pow(abs(e.x),4.)+pow(abs(e.y),4.),.25)+rnd*.16))*step(.05,hq.z)*hd;base=mix(base,uDark*(.22+.30*t.g),m*.96);}
+ {float sd=sign(hq.x);vec2 b=vec2(abs(hq.x)-.262,hq.y-.300-uBrow.x*.06-sd*uBrow.z);float an=uBrow.y-.50,cs=cos(an),sn=sin(an);b=mat2(cs,-sn,sn,cs)*b;b.y+=b.x*b.x*.7;vec2 e=b/vec2(.128,.058);float m=(1.-smoothstep(.88,1.06,pow(pow(abs(e.x),4.)+pow(abs(e.y),4.),.25)+rnd*.16))*step(.05,hq.z)*hd;base=mix(base,uDark*(.22+.30*t.g),m*.96);}
  // 口のまわりの たべかす
  {vec3 b=(hq-vec3(0.,-.15,.58))/vec3(.30,.17,.30);vec4 g1=texture(uF3,vR*.62+.17),g2=texture(uF3,vR*1.15+.4);float m=smoothstep(1.1,.8,length(b))*max(smoothstep(.70-uMessN*.38,.74-uMessN*.38,g1.r),smoothstep(.72-uMessN*.34,.76-uMessN*.34,g2.r))*step(.02,uMessN);base=mix(base,uMess*(.75+.5*g2.g),m);}
  // ひげの つけ根の点
